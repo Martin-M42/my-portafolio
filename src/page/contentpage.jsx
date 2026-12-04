@@ -4,6 +4,7 @@ import { Skslider } from "../components/skills-slider/skslider";
 import HomeRoundedIcon from "@mui/icons-material/HomeRounded";
 import LocalPhoneIcon from "@mui/icons-material/LocalPhone";
 import EmailIcon from "@mui/icons-material/Email";
+import { PlanetSlot } from "../space/SpaceExplorer";
 
 export const Contentpage = () => {
   const onDownload = () => {
@@ -15,7 +16,8 @@ export const Contentpage = () => {
 
   return (
     <div className="pcontenido">
-      <h3 className="sectiontitles">SOBRE MI</h3>
+      <section className="space-portfolio-section">
+      <h3 id="sectionabout" tabIndex={-1} className="sectiontitles">SOBRE MI</h3>
       <hr className="divisores"></hr>
       <div className="textos">
         <p style={{ hyphens: "auto" }}>
@@ -30,17 +32,18 @@ export const Contentpage = () => {
       <Button variant="contained" onClick={onDownload}>
         Mi CV
       </Button>
-      <div id="sectionhabilidades" />
-      <div className="sections">
-        <h3 className="sectiontitles">HABILIDADES</h3>
+      <PlanetSlot index={1} />
+      </section>
+      <div className="sections space-portfolio-section">
+        <h3 id="sectionhabilidades" tabIndex={-1} className="sectiontitles">HABILIDADES</h3>
         <hr className="divisores"></hr>
         <div id="slidertext">
           <Skslider />
         </div>
+        <PlanetSlot index={2} />
       </div>
-      <div id="sectioneducacion" />
-      <div className="sections">
-        <h3 className="sectiontitles">EDUCACION</h3>
+      <div className="sections space-portfolio-section">
+        <h3 id="sectioneducacion" tabIndex={-1} className="sectiontitles">EDUCACION</h3>
         <hr className="divisores"></hr>
         <div className="textos">
           <h2 className="educationtitle">Universidad Nacional de Sanjuan</h2>
@@ -50,10 +53,10 @@ export const Contentpage = () => {
             }
           </p>
         </div>
+        <PlanetSlot index={3} />
       </div>
-      <div id="sectionexp" />
-      <div className="sections">
-        <h3 className="sectiontitles">EXPERIENCIA</h3>
+      <div className="sections space-portfolio-section">
+        <h3 id="sectionexp" tabIndex={-1} className="sectiontitles">EXPERIENCIA</h3>
         <hr className="divisores"></hr>
         <div id="middleblock">
           <div id="leftblock">
@@ -77,9 +80,10 @@ export const Contentpage = () => {
             }
           </div>
         </div>
+        <PlanetSlot index={4} />
       </div>
-      <div className="contactsection">
-        <h3 className="sectiontitles">CONTACTO</h3>
+      <div className="contactsection space-portfolio-section">
+        <h3 id="sectioncontacto" tabIndex={-1} className="sectiontitles">CONTACTO</h3>
         <hr className="divisores"></hr>
         <div className="textos" id="contactamee">
           {"Contactame!"}
@@ -147,6 +151,7 @@ export const Contentpage = () => {
             </h4>
           </div>
         </div>
+        <PlanetSlot index={5} />
       </div>
     </div>
   );

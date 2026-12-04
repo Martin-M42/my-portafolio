@@ -47,7 +47,7 @@ export const Menuheader = () => {
               Inicio
             </a>
             <hr className="burguerdivisores"></hr>
-            <a href="#fsdeveloper" className="referencias">
+            <a href="#sectionabout" className="referencias">
               Sobre mi
             </a>
             <hr className="burguerdivisores"></hr>
@@ -63,7 +63,7 @@ export const Menuheader = () => {
               Experiencia
             </a>
             <hr className="burguerdivisores"></hr>
-            <a href="#contactamee" className="referencias">
+            <a href="#sectioncontacto" className="referencias">
               Contacto
             </a>
           </div>
