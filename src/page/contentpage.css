@@ -209,3 +209,18 @@
       transform: rotateZ(0);
     }
   }
+
+/* Give the updated descriptions enough room on narrow screens. */
+@media (max-width: 699px) {
+  .space-portfolio-section > .textos,
+  #middleblock {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #leftblock,
+  #rightblock {
+    width: 100%;
+    text-align: left;
+  }
+}

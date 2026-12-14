@@ -25,6 +25,12 @@ export function SpaceExplorer() {
     return launchFlight({ host: host.current, input, onFailure: () => setFailed(true) });
   }, [failed]);
 
+  useEffect(() => {
+    if (!showControls) return undefined;
+    const timeout = window.setTimeout(() => setShowControls(false), 3000);
+    return () => window.clearTimeout(timeout);
+  }, [showControls]);
+
   function updateStick(event) {
     const bounds = event.currentTarget.getBoundingClientRect();
     const radius = bounds.width * 0.32;
@@ -49,11 +55,19 @@ export function SpaceExplorer() {
       <div className="space-canvas" ref={host} aria-hidden="true" />
       {!failed && showControls && (
         <aside className="space-controls" aria-label="Controles de la nave">
-          <strong>Controles de la nave</strong>
-          <p className="space-desktop-help">Usá las flechas ↑ ↓ ← → para volar.</p>
-          <p className="space-touch-help">Arrastrá el joystick para volar.</p>
-          <p>Acercate a un planeta para aterrizar. Soltá el control y volvé a moverlo para despegar.</p>
-          <button type="button" onClick={() => setShowControls(false)}>Entendido</button>
+          <div className="space-controls-copy">
+            <h2>Controles de la nave</h2>
+            <p className="space-desktop-help">Usá las flechas para volar.</p>
+            <p className="space-touch-help">Arrastrá el joystick para volar.</p>
+          </div>
+          <div className="space-controls-keys" aria-hidden="true">
+            <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd>
+          </div>
+          <div className="space-controls-stick" aria-hidden="true"><span /></div>
+          <div className="space-controls-footer">
+            <p>Acercate a un planeta para aterrizar. Soltá el control y volvé a moverlo para despegar.</p>
+            <button type="button" onClick={() => setShowControls(false)}>Entendido</button>
+          </div>
         </aside>
       )}
       {!failed && (
